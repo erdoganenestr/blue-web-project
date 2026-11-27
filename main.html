@@ -1,26 +1,2056 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <title>BlueWeb</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech Studio | Geleceğin Dijital Deneyimlerini Tasarlıyoruz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        nova: {
+                            50: '#f0f4ff',
+                            100: '#d9e2ff',
+                            200: '#bccaff',
+                            300: '#8ea6ff',
+                            400: '#5974ff',
+                            500: '#3346ff',
+                            600: '#1b22f5',
+                            700: '#1418e1',
+                            800: '#1717b6',
+                            900: '#191a8f',
+                            950: '#0d0e4d',
+                        },
+                        cyber: {
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        body { font-family: sans-serif; background: #eef6ff; color: #1e293b; text-align: center; padding: 50px; }
-        body.dark { background: #0f172a; color: #f8fafc; }
-        button { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #3346ff, #8b5cf6);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5974ff;
+        }
+
+        /* Glassmorphism Efektleri */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(51, 70, 255, 0.25);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        /* Metin Gradyanları */
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Arka Plan Izgara Deseni */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Scroll Reveal Animasyon Sınıfları */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Özel Range Slider Stili */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: rgba(99, 102, 241, 0.2);
+            height: 8px;
+            border-radius: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #4f46e5;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(79, 70, 229, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Loader Animasyonu */
+        .loader-ring {
+            border: 3px solid rgba(99, 102, 241, 0.2);
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
     </style>
 </head>
-<body>
-    <h1>BlueWeb</h1>
-    <p>Sayaç: <span id="sayi">0</span></p>
-    <button onclick="artir()">Artır</button>
-    <button onclick="document.body.classList.toggle('dark')">Tema</button>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden transition-colors duration-300">
 
+    <!-- Üst İlerleme Çubuğu (Scroll Progress Bar) -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Bildirim (Toast) Konteyneri -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ==================== NAVİGASYON BAR ==================== -->
+    <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-2xl px-5 py-3 flex items-center justify-between shadow-lg shadow-indigo-500/5">
+                
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-display font-bold text-xl shadow-lg shadow-indigo-500/30 group-hover:rotate-6 transition-transform">
+                        N
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white">Nova<span class="text-indigo-500">Tech</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold -mt-1">Creative Studio</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#hero" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Ana Sayfa</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Hizmetler</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Portfolyo</a>
+                    <a href="#calculator" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Fiyat Hesapla</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Referanslar</a>
+                    <a href="#faq" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">SSS</a>
+                </nav>
+
+                <!-- Sağ Aksiyon Butonları -->
+                <div class="flex items-center gap-3">
+                    <!-- Kaydedilen Projeler / Sepet Butonu -->
+                    <button id="saved-drawer-btn" class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all" aria-label="Teklif Listesi">
+                        <i class="fa-solid fa-bookmark text-sm"></i>
+                        <span id="saved-count-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- Tema Değiştirici (Dark/Light) -->
+                    <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-amber-400 hover:bg-indigo-100 dark:hover:bg-slate-700 transition-all" aria-label="Tema Değiştir">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+
+                    <!-- İletişim CTA -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95">
+                        <span>Proje Başlat</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+
+                    <!-- Mobil Hamburger Menü Butonu -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobil Açılır Menü -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 glass-panel rounded-2xl p-5 shadow-xl border border-slate-200 dark:border-slate-800">
+                <div class="flex flex-col space-y-3">
+                    <a href="#hero" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-500/10 hover:text-indigo-500">Ana Sayfa</a>
+                    <a href="#services" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-500/10 hover:text-indigo-500">Hizmetler</a>
+                    <a href="#portfolio" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-500/10 hover:text-indigo-500">Portfolyo</a>
+                    <a href="#calculator" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-500/10 hover:text-indigo-500">Fiyat Hesaplayıcı</a>
+                    <a href="#testimonials" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-500/10 hover:text-indigo-500">Müşteri Yorumları</a>
+                    <a href="#faq" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-500/10 hover:text-indigo-500">SSS</a>
+                    <hr class="border-slate-200 dark:border-slate-800">
+                    <a href="#contact" class="mobile-nav-link w-full text-center py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm">Hemen Teklif Al</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO (KAHRAMAN) BÖLÜMÜ ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-grid-pattern">
+        <!-- İnteraktif Parçacık Canvas Arka Planı -->
+        <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- Dekoratif Parlayan Küreler (Glow Orbs) -->
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Sol Kolon: Başlık ve CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-indigo-500/30 mb-6 animate-fade-in">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="text-xs font-semibold tracking-wide uppercase text-indigo-600 dark:text-indigo-300">2026 Dijital İnovasyon Ödüllü Ajans</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-slate-900 dark:text-white">
+                        Markanızı <span class="text-gradient">Yapay Zeka</span> ve Yaratıcı Kodla Büyütün.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        NovaTech Studio olarak; yüksek performanslı web uygulamaları, sezgisel mobil deneyimler ve yeni nesil yapay zeka entegrasyonları ile işinizi dijital çağın zirvesine taşıyoruz.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-[length:200%_auto] hover:bg-right text-white font-bold text-base shadow-xl shadow-indigo-500/30 transition-all duration-500 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Anında Fiyat Hesapla</span>
+                        </a>
+                        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel hover:bg-slate-200/50 dark:hover:bg-slate-800/80 text-slate-800 dark:text-white font-semibold text-base transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-layer-group text-indigo-500"></i>
+                            <span>Projeleri İncele</span>
+                        </a>
+                    </div>
+
+                    <!-- Animasyonlu İstatistik Sayaçları -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80">
+                        <div>
+                            <div class="flex items-baseline justify-center lg:justify-start gap-1">
+                                <span class="counter font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-target="240">0</span>
+                                <span class="text-indigo-500 font-bold text-2xl">+</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Tamamlanan Proje</p>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-center lg:justify-start gap-1">
+                                <span class="counter font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-target="99">0</span>
+                                <span class="text-purple-500 font-bold text-2xl">%</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Müşteri Memnuniyeti</p>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-center lg:justify-start gap-1">
+                                <span class="counter font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-target="18">0</span>
+                                <span class="text-pink-500 font-bold text-2xl">x</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ortalama ROI Artışı</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: 3D/Cam Efektli İnteraktif Gösterge Kartı -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <!-- Ana Cam Kart -->
+                        <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl border border-indigo-500/20 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400">novatech-ai.engine</span>
+                            </div>
+
+                            <!-- Simüle Edilmiş Canlı Performans Grafiği -->
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/50 dark:border-slate-700/50">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Sistem Performans Skoru</span>
+                                        <span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">99.8 / 100</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full w-[98%]"></div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+                                        <i class="fa-solid fa-bolt text-indigo-500 text-xl mb-2"></i>
+                                        <div class="text-lg font-bold font-display">0.4 sn</div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Yüklenme Hızı</div>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20">
+                                        <i class="fa-solid fa-shield-halved text-purple-500 text-xl mb-2"></i>
+                                        <div class="text-lg font-bold font-display">ISO 27001</div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Tam Güvenlik</div>
+                                    </div>
+                                </div>
+
+                                <!-- Kod Önizleme Bloğu -->
+                                <div class="p-4 rounded-2xl bg-slate-900 text-slate-300 font-mono text-xs leading-relaxed overflow-hidden">
+                                    <div class="text-indigo-400">// NovaTech AI Optimizer</div>
+                                    <div><span class="text-pink-400">const</span> project = <span class="text-amber-300">await</span> Nova.build({</div>
+                                    <div class="pl-4">design: <span class="text-emerald-400">'UltraModern'</span>,</div>
+                                    <div class="pl-4">speed: <span class="text-cyan-400">Infinity</span>,</div>
+                                    <div class="pl-4">conversion: <span class="text-emerald-400">'+340%'</span></div>
+                                    <div>});</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Yüzen Rozet 1 -->
+                        <div class="hidden sm:flex items-center gap-3 glass-panel px-4 py-3 rounded-2xl shadow-xl absolute -left-8 -bottom-6 border border-emerald-500/30">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Dönüşüm Oranı</div>
+                                <div class="text-sm font-bold text-emerald-500">+185% Artış</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GÜVENİLEN MARKALAR BANDI ==================== -->
+    <div class="py-10 border-y border-slate-200/70 dark:border-slate-800/70 bg-white/40 dark:bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6">Türkiye ve Dünyadan Lider Teknoloji Markalarının Tercihi</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-items-center opacity-70">
+                <div class="flex items-center gap-2 font-display font-bold text-xl text-slate-600 dark:text-slate-300"><i class="fa-brands fa-aws text-2xl"></i> CloudScale</div>
+                <div class="flex items-center gap-2 font-display font-bold text-xl text-slate-600 dark:text-slate-300"><i class="fa-solid fa-cube text-2xl"></i> FinVortex</div>
+                <div class="flex items-center gap-2 font-display font-bold text-xl text-slate-600 dark:text-slate-300"><i class="fa-solid fa-atom text-2xl"></i> QuantumAI</div>
+                <div class="flex items-center gap-2 font-display font-bold text-xl text-slate-600 dark:text-slate-300"><i class="fa-solid fa-layer-group text-2xl"></i> NexaPay</div>
+                <div class="col-span-2 md:col-span-1 flex items-center gap-2 font-display font-bold text-xl text-slate-600 dark:text-slate-300"><i class="fa-solid fa-rocket text-2xl"></i> AeroSpace</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HİZMETLER & SEKMELİ ÖZELLİKLER BÖLÜMÜ ==================== -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Neler Yapıyoruz?</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">Uçtan Uca <span class="text-gradient">Dijital Çözümler</span></h2>
+                <p class="text-slate-600 dark:text-slate-400">İhtiyacınıza özel olarak kurguladığımız modern teknoloji yığınları ve kreatif tasarım süreçleriyle markanızı rakiplerinizin önüne geçiriyoruz.</p>
+            </div>
+
+            <!-- İnteraktif Sekme (Tab) Butonları -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" id="service-tabs">
+                <button data-tab="all" class="service-tab-btn active px-6 py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 transition-all">
+                    Tüm Uzmanlıklar
+                </button>
+                <button data-tab="development" class="service-tab-btn px-6 py-3 rounded-xl text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">
+                    Yazılım & Geliştirme
+                </button>
+                <button data-tab="design" class="service-tab-btn px-6 py-3 rounded-xl text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">
+                    UI/UX & Marka
+                </button>
+                <button data-tab="ai" class="service-tab-btn px-6 py-3 rounded-xl text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">
+                    Yapay Zeka & Veri
+                </button>
+            </div>
+
+            <!-- Hizmet Kartları Izgarası -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid">
+                
+                <!-- Kart 1 -->
+                <div class="service-card glass-card rounded-3xl p-8 reveal" data-category="development">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-blue-500/25">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Modern Web & SaaS Geliştirme</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        React, Next.js ve ölçeklenebilir bulut mimarileriyle ışık hızında çalışan kurumsal web platformları ve SaaS ürünleri inşa ediyoruz.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mikroservis & API Mimarisi</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> %99.9 Uptime Bulut Altyapısı</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Teknik SEO & Core Web Vitals</li>
+                    </ul>
+                    <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-500 hover:text-indigo-400 group">
+                        <span>Maliyet Hesapla</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Kart 2 -->
+                <div class="service-card glass-card rounded-3xl p-8 reveal" data-category="design">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-purple-500/25">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">UI/UX Tasarım & Tasarım Sistemleri</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Kullanıcı psikolojisine dayalı, dönüşüm odaklı ve estetik açıdan büyüleyici arayüzler ve interaktif prototipler tasarlıyoruz.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Kullanıcı Araştırması & Wireframe</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Kapsamlı Figma Component Library</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mikro-Etkileşim & Hareketli Grafik</li>
+                    </ul>
+                    <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-semibold text-purple-500 hover:text-purple-400 group">
+                        <span>Maliyet Hesapla</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Kart 3 -->
+                <div class="service-card glass-card rounded-3xl p-8 reveal" data-category="ai">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-emerald-500/25">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Yapay Zeka & LLM Entegrasyonu</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        İş süreçlerinizi otomatize eden özel yapay zeka asistanları, akıllı öneri motorları ve veri analitiği çözümleri geliştiriyoruz.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Özel Eğitilmiş Chatbot & RAG Sistemleri</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tahmine Dayalı İş Analitiği</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Otomatik İçerik & İş Akışı Motoru</li>
+                    </ul>
+                    <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-500 hover:text-emerald-400 group">
+                        <span>Maliyet Hesapla</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Kart 4 -->
+                <div class="service-card glass-card rounded-3xl p-8 reveal" data-category="development">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-amber-500/25">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">iOS & Android Mobil Uygulamalar</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Flutter ve React Native teknolojileriyle hem iOS hem Android platformlarında native performans sunan mobil uygulamalar üretiyoruz.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Çapraz Platform Yüksek Performans</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Biyometrik Güvenlik & Ödeme Sistemleri</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> App Store & Google Play Yayınlama</li>
+                    </ul>
+                    <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 group">
+                        <span>Maliyet Hesapla</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Kart 5 -->
+                <div class="service-card glass-card rounded-3xl p-8 reveal" data-category="development">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-cyan-500/25">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Yeni Nesil E-Ticaret Sistemleri</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Headless e-ticaret mimarisi ile yüksek trafikli kampanya dönemlerinde bile kesintisiz çalışan, dönüşüm odaklı mağazalar kuruyoruz.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Çoklu Para Birimi & Global Ödeme</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> ERP, CRM ve Kargo Entegrasyonları</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tek Tıkla Hızlı Ödeme Deneyimi</li>
+                    </ul>
+                    <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-500 hover:text-cyan-400 group">
+                        <span>Maliyet Hesapla</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Kart 6 -->
+                <div class="service-card glass-card rounded-3xl p-8 reveal" data-category="design">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg shadow-rose-500/25">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">3D WebGL & İnteraktif Deneyimler</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Three.js ve WebGL teknolojilerini kullanarak ziyaretçilerinizi büyüleyen 3 boyutlu ürün tanıtımları ve sanal showroom'lar yaratıyoruz.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tarayıcı Tabanlı 3D Ürün Konfigüratörü</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> 60 FPS Akıcı GPU Optimizasyonu</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Ödüllü Hikaye Anlatımı (Scrollytelling)</li>
+                    </ul>
+                    <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-semibold text-rose-500 hover:text-rose-400 group">
+                        <span>Maliyet Hesapla</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLYO & PROJE KATALOĞU BÖLÜMÜ ==================== -->
+    <section id="portfolio" class="py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Seçilmiş Çalışmalarımız</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">İlham Veren <span class="text-gradient">Projelerimiz</span></h2>
+                </div>
+
+                <!-- Canlı Arama Kutusu -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="portfolio-search" placeholder="Proje veya teknoloji ara..." class="w-full pl-11 pr-4 py-3 rounded-xl glass-panel text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-white placeholder-slate-400">
+                </div>
+            </div>
+
+            <!-- Kategori Filtre Butonları -->
+            <div class="flex flex-wrap gap-2.5 mb-10 reveal" id="portfolio-filters">
+                <button data-filter="all" class="portfolio-filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-md transition-all">Tümü</button>
+                <button data-filter="Web" class="portfolio-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">Web Platformları</button>
+                <button data-filter="Mobil" class="portfolio-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">Mobil Uygulamalar</button>
+                <button data-filter="Yapay Zeka" class="portfolio-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">Yapay Zeka</button>
+                <button data-filter="Tasarım" class="portfolio-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-700 dark:text-slate-300 hover:bg-indigo-500/10 transition-all">UI/UX Tasarım</button>
+            </div>
+
+            <!-- Dinamik Portfolyo Izgarası (JS ile Doldurulur) -->
+            <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projeler JavaScript tarafından buraya render edilecek -->
+            </div>
+
+            <!-- Sonuç Bulunamadı Mesajı -->
+            <div id="no-projects-msg" class="hidden text-center py-16">
+                <div class="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Eşleşen Proje Bulunamadı</h3>
+                <p class="text-sm text-slate-500">Arama kriterlerinizi değiştirerek tekrar deneyebilirsiniz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== İNTERAKTİF PROJE FİYATLANDIRMA HESAPLAYICI ==================== -->
+    <section id="calculator" class="py-24 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Şeffaf Fiyatlandırma</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">Proje Maliyet <span class="text-gradient">Hesaplayıcı</span></h2>
+                <p class="text-slate-600 dark:text-slate-400">İhtiyacınız olan özellikleri seçin; tahmini yatırım bütçesini ve teslim süresini saniyeler içinde canlı olarak görün.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start reveal">
+                
+                <!-- Sol Kontrol Paneli (7 Kolon) -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-10 shadow-xl space-y-8">
+                    
+                    <!-- 1. Proje Türü Seçimi -->
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">1. Proje Türünü Seçin</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="calc-project-type">
+                            <button type="button" data-base="25000" data-days="14" data-name="Kurumsal Web Sitesi" class="calc-type-btn active p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-500/10 text-left transition-all">
+                                <i class="fa-solid fa-globe text-indigo-500 text-xl mb-2"></i>
+                                <div class="font-bold text-sm">Kurumsal Web</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">₺25.000 başlangıç</div>
+                            </button>
+                            <button type="button" data-base="45000" data-days="25" data-name="E-Ticaret Platformu" class="calc-type-btn p-4 rounded-2xl border-2 border-transparent glass-card text-left transition-all">
+                                <i class="fa-solid fa-bag-shopping text-purple-500 text-xl mb-2"></i>
+                                <div class="font-bold text-sm">E-Ticaret</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">₺45.000 başlangıç</div>
+                            </button>
+                            <button type="button" data-base="65000" data-days="35" data-name="Mobil / SaaS Uygulama" class="calc-type-btn p-4 rounded-2xl border-2 border-transparent glass-card text-left transition-all">
+                                <i class="fa-solid fa-mobile-screen text-pink-500 text-xl mb-2"></i>
+                                <div class="font-bold text-sm">Mobil / SaaS</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">₺65.000 başlangıç</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Sayfa / Ekran Sayısı Kaydırıcısı -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label for="calc-pages" class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">2. Tahmini Sayfa / Ekran Sayısı</label>
+                            <span id="calc-pages-display" class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-500 font-display font-bold text-base">8 Sayfa</span>
+                        </div>
+                        <input type="range" id="calc-pages" min="3" max="40" value="8" class="w-full">
+                        <div class="flex justify-between text-xs text-slate-400 mt-2">
+                            <span>3 Sayfa (Minimal)</span>
+                            <span>20 Sayfa (Orta Ölçek)</span>
+                            <span>40+ Sayfa (Kurumsal)</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Ekstra Modüller & Özellikler -->
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">3. Ekstra Özellik & Entegrasyonlar</label>
+                        <div class="grid sm:grid-cols-2 gap-3.5">
+                            <label class="calc-addon-label flex items-center justify-between p-4 rounded-2xl glass-card cursor-pointer select-none">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="calc-addon w-5 h-5 rounded accent-indigo-600" data-price="12000" data-days="5" data-label="Özel UI/UX & Animasyon" checked>
+                                    <div>
+                                        <div class="text-sm font-semibold">Özel UI/UX Tasarım</div>
+                                        <div class="text-xs text-slate-400">+5 iş günü</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-500">+₺12.000</span>
+                            </label>
+
+                            <label class="calc-addon-label flex items-center justify-between p-4 rounded-2xl glass-card cursor-pointer select-none">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="calc-addon w-5 h-5 rounded accent-indigo-600" data-price="18000" data-days="7" data-label="Yapay Zeka Chatbot">
+                                    <div>
+                                        <div class="text-sm font-semibold">AI Asistan Entegrasyonu</div>
+                                        <div class="text-xs text-slate-400">+7 iş günü</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-500">+₺18.000</span>
+                            </label>
+
+                            <label class="calc-addon-label flex items-center justify-between p-4 rounded-2xl glass-card cursor-pointer select-none">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="calc-addon w-5 h-5 rounded accent-indigo-600" data-price="8500" data-days="3" data-label="Gelişmiş Teknik SEO">
+                                    <div>
+                                        <div class="text-sm font-semibold">Gelişmiş Teknik SEO</div>
+                                        <div class="text-xs text-slate-400">+3 iş günü</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-500">+₺8.500</span>
+                            </label>
+
+                            <label class="calc-addon-label flex items-center justify-between p-4 rounded-2xl glass-card cursor-pointer select-none">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="calc-addon w-5 h-5 rounded accent-indigo-600" data-price="10000" data-days="4" data-label="Çoklu Dil & Ödeme">
+                                    <div>
+                                        <div class="text-sm font-semibold">Çoklu Dil & Ödeme</div>
+                                        <div class="text-xs text-slate-400">+4 iş günü</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-indigo-500">+₺10.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Teslimat Önceliği -->
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">4. Teslimat Hızı</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" data-multiplier="1" data-timemult="1" class="calc-speed-btn active py-3 px-4 rounded-xl border-2 border-indigo-500 bg-indigo-500/10 text-sm font-semibold transition-all">
+                                Standart Planlama
+                            </button>
+                            <button type="button" data-multiplier="1.25" data-timemult="0.7" class="calc-speed-btn py-3 px-4 rounded-xl border-2 border-transparent glass-card text-sm font-semibold transition-all">
+                                <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Ekspres Teslim (%30 Hızlı)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Özet Kartı (5 Kolon) -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-indigo-500/30 sticky top-28">
+                    <div class="flex items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Tahmini Teklif Özeti</span>
+                            <h3 id="summary-project-name" class="font-display text-xl font-bold mt-1">Kurumsal Web Sitesi</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                    </div>
+
+                    <!-- Seçilen Kalemler Özeti -->
+                    <div class="py-6 space-y-3 text-sm border-b border-slate-200 dark:border-slate-800">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500 dark:text-slate-400">Temel Paket Bedeli</span>
+                            <span id="summary-base-price" class="font-semibold">₺25.000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500 dark:text-slate-400">Sayfa / Ekran Maliyeti (<span id="summary-page-count">8</span>)</span>
+                            <span id="summary-pages-price" class="font-semibold">₺9.600</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500 dark:text-slate-400">Seçili Modüller</span>
+                            <span id="summary-addons-price" class="font-semibold">₺12.000</span>
+                        </div>
+                        <div id="summary-express-row" class="hidden justify-between text-amber-500">
+                            <span>Ekspres Teslimat Farkı (+%25)</span>
+                            <span id="summary-express-price" class="font-semibold">+₺0</span>
+                        </div>
+                    </div>
+
+                    <!-- Toplam Fiyat ve Süre -->
+                    <div class="py-6">
+                        <div class="flex items-baseline justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Toplam Tahmini Bütçe</span>
+                            <div class="text-right">
+                                <span id="summary-total-price" class="font-display text-4xl font-extrabold text-gradient">₺46.600</span>
+                                <span class="block text-[11px] text-slate-400">+ KDV</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                                <i class="fa-regular fa-clock"></i> Tahmini Teslim Süresi:
+                            </span>
+                            <span id="summary-total-days" class="font-display font-bold text-sm text-emerald-600 dark:text-emerald-400">23 İş Günü</span>
+                        </div>
+                    </div>
+
+                    <!-- Aksiyon Butonları -->
+                    <div class="space-y-3">
+                        <button id="apply-quote-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition-all flex items-center justify-center gap-2">
+                            <span>Bu Teklifi İletişim Formuna Aktar</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                        <button id="save-quote-btn" class="w-full py-3 rounded-2xl glass-card hover:bg-slate-200/50 dark:hover:bg-slate-800 text-xs font-semibold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-bookmark text-indigo-500"></i>
+                            <span>Teklifi Kaydedilenlere Ekle</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MÜŞTERİ YORUMLARI (CAROUSEL SLIDER) ==================== -->
+    <section id="testimonials" class="py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Başarı Hikayeleri</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Müşterilerimiz <span class="text-gradient">Ne Diyor?</span></h2>
+                </div>
+                <div class="flex gap-3 mt-6 sm:mt-0">
+                    <button id="prev-testimonial" class="w-12 h-12 rounded-2xl glass-panel hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-all" aria-label="Önceki Yorum">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button id="next-testimonial" class="w-12 h-12 rounded-2xl glass-panel hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-all" aria-label="Sonraki Yorum">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slider Konteyneri -->
+            <div class="relative overflow-hidden reveal">
+                <div id="testimonial-track" class="flex transition-transform duration-500 ease-out">
+                    
+                    <!-- Yorum 1 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="glass-card rounded-3xl p-8 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-amber-400 text-sm gap-1 mb-5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed italic mb-6">
+                                    "NovaTech ekibi e-ticaret altyapımızı baştan aşağı yeniledi. Sayfa açılış hızımız 0.5 saniyenin altına indi ve ilk 3 ayda dönüşüm oranlarımız %140 arttı."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">AK</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Ahmet Kaya</h4>
+                                    <p class="text-xs text-slate-500">CEO, ModaVibe Türkiye</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yorum 2 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="glass-card rounded-3xl p-8 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-amber-400 text-sm gap-1 mb-5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed italic mb-6">
+                                    "Fintech mobil uygulamamızın UI/UX tasarımı ve geliştirme sürecinde gösterdikleri vizyon inanılmazdı. Kullanıcılarımız arayüzün akıcılığına hayran kaldı."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold">ZY</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Zeynep Yılmaz</h4>
+                                    <p class="text-xs text-slate-500">Ürün Direktörü, NexaPay</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yorum 3 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="glass-card rounded-3xl p-8 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-amber-400 text-sm gap-1 mb-5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed italic mb-6">
+                                    "Müşteri destek sistemimize entegre ettikleri özel yapay zeka asistanı sayesinde destek taleplerinin %78'i insan müdahalesi olmadan çözülüyor."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold">MD</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Mert Demir</h4>
+                                    <p class="text-xs text-slate-500">CTO, CloudScale Bilişim</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yorum 4 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                        <div class="glass-card rounded-3xl p-8 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex text-amber-400 text-sm gap-1 mb-5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed italic mb-6">
+                                    "Zamanında teslimat, şeffaf iletişim ve birinci sınıf kod kalitesi. NovaTech artık tüm dijital ürünlerimizin tek teknoloji partneri."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold">SA</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Selin Arslan</h4>
+                                    <p class="text-xs text-slate-500">Kurucu Ortak, BioHealth</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SIKÇA SORULAN SORULAR (ACCORDION) ==================== -->
+    <section id="faq" class="py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Merak Edilenler</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">Sıkça Sorulan <span class="text-gradient">Sorular</span></h2>
+                <p class="text-slate-600 dark:text-slate-400">Çalışma süreçlerimiz, teslimat aşamaları ve teknik destek politikalarımız hakkında detaylı bilgiler.</p>
+            </div>
+
+            <div class="space-y-4 reveal" id="faq-accordion">
+                
+                <!-- Soru 1 -->
+                <div class="faq-item glass-panel rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800/70">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base hover:text-indigo-500 transition-colors">
+                        <span>Bir web veya mobil projenin geliştirme süreci nasıl işliyor?</span>
+                        <i class="fa-solid fa-plus text-indigo-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/50 dark:border-slate-800/50 pt-4">
+                            Sürecimiz 4 ana aşamadan oluşur: <strong>1. Keşif & Analiz</strong> (hedeflerin ve teknik gereksinimlerin belirlenmesi), <strong>2. UI/UX Tasarım</strong> (interaktif Figma prototiplerinin onayınıza sunulması), <strong>3. Çevik Geliştirme</strong> (haftalık sprint'lerle canlı test ortamında ilerleme takibi) ve <strong>4. Test & Yayına Alma</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soru 2 -->
+                <div class="faq-item glass-panel rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800/70">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base hover:text-indigo-500 transition-colors">
+                        <span>Proje tamamlandıktan sonra teknik destek ve bakım hizmeti veriyor musunuz?</span>
+                        <i class="fa-solid fa-plus text-indigo-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/50 dark:border-slate-800/50 pt-4">
+                            Evet! Teslim ettiğimiz tüm projelerde <strong>3 ay boyunca ücretsiz teknik garanti ve hata giderme</strong> desteği sunuyoruz. Sonrasında ise 7/24 sunucu izleme, güvenlik güncellemeleri ve yeni özellik geliştirmelerini kapsayan aylık bakım paketlerimizden yararlanabilirsiniz.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soru 3 -->
+                <div class="faq-item glass-panel rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800/70">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base hover:text-indigo-500 transition-colors">
+                        <span>Kaynak kodları ve tasarım dosyalarının mülkiyeti bize mi ait oluyor?</span>
+                        <i class="fa-solid fa-plus text-indigo-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/50 dark:border-slate-800/50 pt-4">
+                            Kesinlikle. Proje tesliminde tüm GitHub/GitLab kod depoları, Figma tasarım sistemleri, veri tabanı şemaları ve dokümantasyonlar %100 fikri mülkiyet hakkıyla firmanıza devredilir.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soru 4 -->
+                <div class="faq-item glass-panel rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800/70">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base hover:text-indigo-500 transition-colors">
+                        <span>Mevcut sistemlerimize (ERP, CRM, Ödeme Altyapıları) entegrasyon yapabilir misiniz?</span>
+                        <i class="fa-solid fa-plus text-indigo-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/50 dark:border-slate-800/50 pt-4">
+                            REST API, GraphQL ve Webhook mimarileri konusunda uzman ekibimiz; SAP, Logo, Netsis, Salesforce, HubSpot, iyzico, Stripe ve tüm banka sanal POS sistemleriyle tam uyumlu entegrasyonlar geliştirmektedir.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== İLETİŞİM FORMU & CTA BÖLÜMÜ ==================== -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-[2.5rem] p-8 sm:p-12 lg:p-16 shadow-2xl border border-indigo-500/20 relative overflow-hidden reveal">
+                
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <!-- Sol Bilgi Alanı -->
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Bize Ulaşın</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">Birlikte Harika Bir Şey <span class="text-gradient">İnşa Edelim.</span></h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+                                Aklınızdaki projeyi anlatın; uzman ekibimiz 24 saat içinde size özel strateji ve yol haritasıyla dönüş yapsın.
+                            </p>
+
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">İzmir & İstanbul Stüdyoları</h4>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mistral Tower Kat:24 Bayraklı / İzmir</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">E-Posta İletişim</h4>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">merhaba@novatechstudio.com.tr</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Doğrudan Hat</h4>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">+90 (232) 555 01 99</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sosyal Medya -->
+                        <div class="pt-8 mt-8 border-t border-slate-200 dark:border-slate-800">
+                            <p class="text-xs font-semibold text-slate-400 mb-3">Bizi Takip Edin</p>
+                            <div class="flex gap-3">
+                                <a href="#contact" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><i class="fa-brands fa-github"></i></a>
+                                <a href="#contact" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#contact" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><i class="fa-brands fa-dribbble"></i></a>
+                                <a href="#contact" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Form Alanı -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="form-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Adınız Soyadınız *</label>
+                                    <input type="text" id="form-name" required placeholder="Örn: Caner Yılmaz" class="w-full px-4 py-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm transition-colors">
+                                    <p class="error-msg hidden text-xs text-rose-500 mt-1">Lütfen en az 3 karakter giriniz.</p>
+                                </div>
+                                <div>
+                                    <label for="form-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Kurumsal E-Posta *</label>
+                                    <input type="email" id="form-email" required placeholder="caner@sirketiniz.com" class="w-full px-4 py-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm transition-colors">
+                                    <p class="error-msg hidden text-xs text-rose-500 mt-1">Geçerli bir e-posta adresi giriniz.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="form-service" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">İlgilendiğiniz Hizmet</label>
+                                    <select id="form-service" class="w-full px-4 py-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm transition-colors">
+                                        <option value="Kurumsal Web Sitesi">Kurumsal Web & SaaS Geliştirme</option>
+                                        <option value="E-Ticaret Platformu">Yeni Nesil E-Ticaret</option>
+                                        <option value="Mobil / SaaS Uygulama">iOS & Android Mobil Uygulama</option>
+                                        <option value="Yapay Zeka Çözümleri">Yapay Zeka & Otomasyon</option>
+                                        <option value="UI/UX Tasarım">UI/UX Tasarım Sistemi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="form-budget" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Tahmini Bütçe Aralığı</label>
+                                    <input type="text" id="form-budget" placeholder="Örn: ₺45.000 - ₺75.000" class="w-full px-4 py-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="form-message" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Proje Detayları *</label>
+                                    <span id="char-counter" class="text-xs text-slate-400">0 / 500</span>
+                                </div>
+                                <textarea id="form-message" rows="4" maxlength="500" required placeholder="Hedeflerinizden, zaman planınızdan ve beklentilerinizden kısaca bahsedin..." class="w-full px-4 py-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm transition-colors resize-none"></textarea>
+                                <p class="error-msg hidden text-xs text-rose-500 mt-1">Lütfen en az 15 karakterlik bir açıklama yazınız.</p>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-bold text-base shadow-xl shadow-indigo-500/25 transition-all flex items-center justify-center gap-3">
+                                <span>Ücretsiz Keşif Görüşmesi Talep Et</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#050810] pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-display font-bold text-lg">N</div>
+                        <span class="font-display font-bold text-xl">Nova<span class="text-indigo-500">Tech</span> Studio</span>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+                        Yaratıcı tasarım anlayışını ileri mühendislik ve yapay zeka teknolojileriyle birleştiren yeni nesil dijital ürün stüdyosu.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Hızlı Bağlantılar</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#services" class="hover:text-indigo-500 transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="#portfolio" class="hover:text-indigo-500 transition-colors">Portfolyo</a></li>
+                        <li><a href="#calculator" class="hover:text-indigo-500 transition-colors">Fiyat Hesaplayıcı</a></li>
+                        <li><a href="#faq" class="hover:text-indigo-500 transition-colors">Sıkça Sorulan Sorular</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Bülten Aboneliği</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Teknoloji trendleri ve tasarım ipuçları için haftalık bültenimize katılın.</p>
+                    <form id="newsletter-form" class="flex gap-2">
+                        <input type="email" required placeholder="E-posta adresiniz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-indigo-500">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-colors">Katıl</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 NovaTech Creative Studio. Tüm hakları saklıdır.</p>
+                <div class="flex gap-6">
+                    <a href="#contact" class="hover:text-indigo-500">Gizlilik Politikası</a>
+                    <a href="#contact" class="hover:text-indigo-500">Kullanım Koşulları</a>
+                    <a href="#contact" class="hover:text-indigo-500">KVKK Aydınlatma Metni</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJE DETAY MODALI ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="glass-panel bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-indigo-500/30 p-6 sm:p-8 relative animate-fade-in">
+            <button id="close-modal-btn" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modal-banner" class="w-full h-52 rounded-2xl mb-6 flex items-center justify-center text-white text-5xl shadow-lg"></div>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500"></span>
+                <span id="modal-client" class="text-xs text-slate-500 dark:text-slate-400"></span>
+            </div>
+
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold mb-4"></h3>
+            <p id="modal-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
+
+            <div class="grid grid-cols-3 gap-3 mb-6 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60">
+                <div>
+                    <div class="text-[11px] text-slate-400">Performans Artışı</div>
+                    <div id="modal-metric-1" class="font-display font-bold text-base text-emerald-500"></div>
+                </div>
+                <div>
+                    <div class="text-[11px] text-slate-400">Teslim Süresi</div>
+                    <div id="modal-metric-2" class="font-display font-bold text-base"></div>
+                </div>
+                <div>
+                    <div class="text-[11px] text-slate-400">Kullanıcı Skoru</div>
+                    <div id="modal-metric-3" class="font-display font-bold text-base text-amber-500"></div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Kullanılan Teknolojiler</h4>
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="modal-save-btn" class="flex-1 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span>İlham Listesine Ekle</span>
+                </button>
+                <a href="#contact" id="modal-request-btn" class="flex-1 py-3.5 rounded-xl glass-card hover:bg-slate-200 dark:hover:bg-slate-800 font-semibold text-sm text-center transition-all">
+                    Benzer Proje Talep Et
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== KAYDEDİLEN PROJELER / TEKLİF ÇEKMECESİ (DRAWER) ==================== -->
+    <div id="saved-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/60 backdrop-blur-xs">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl p-6 flex flex-col justify-between border-l border-slate-200 dark:border-slate-800">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-bookmark text-indigo-500"></i>
+                        <h3 class="font-display font-bold text-lg">Kaydedilenler & Teklifler</h3>
+                    </div>
+                    <button id="close-drawer-btn" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-rose-500">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="saved-items-list" class="py-6 space-y-3 max-h-[65vh] overflow-y-auto">
+                    <!-- Kaydedilen öğeler buraya eklenecek -->
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                <button id="clear-saved-btn" class="w-full py-2.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition-colors">
+                    Tüm Listeyi Temizle
+                </button>
+                <a href="#contact" id="drawer-checkout-btn" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm text-center shadow-lg">
+                    Seçilenlerle Teklif İste
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT MANTIĞI ==================== -->
     <script>
-        let s = 0;
-        function artir() {
-            s++;
-            document.getElementById("sayi").textContent = s;
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* -------------------------------------------------------------------------- */
+            /* 1. VERİ SETİ (PORTFOLYO PROJELERİ)                                         */
+            /* -------------------------------------------------------------------------- */
+            const projectsData = [
+                {
+                    id: 1,
+                    title: "AetherAI Kurumsal Analitik Platformu",
+                    category: "Yapay Zeka",
+                    client: "QuantumAI Labs",
+                    description: "Büyük ölçekli finans şirketleri için gerçek zamanlı veri akışını işleyen, doğal dil sorgularıyla rapor üreten yapay zeka destekli karar destek sistemi.",
+                    tags: ["Python", "Next.js", "OpenAI API", "Tailwind CSS", "PostgreSQL"],
+                    metric1: "+210% Hız",
+                    metric2: "6 Hafta",
+                    metric3: "4.9 / 5.0",
+                    gradient: "from-indigo-600 via-blue-600 to-cyan-500",
+                    icon: "fa-brain"
+                },
+                {
+                    id: 2,
+                    title: "VeloxPay Yeni Nesil Dijital Cüzdan",
+                    category: "Mobil",
+                    client: "NexaPay Finans",
+                    description: "Biyometrik doğrulama, QR ile temassız ödeme ve anlık kripto-fiat dönüşümü sunan yüksek güvenlikli iOS ve Android mobil finans uygulaması.",
+                    tags: ["Flutter", "Node.js", "GraphQL", "AWS", "Biometrics"],
+                    metric1: "450K+ İndirme",
+                    metric2: "8 Hafta",
+                    metric3: "4.8 / 5.0",
+                    gradient: "from-purple-600 via-pink-600 to-rose-500",
+                    icon: "fa-wallet"
+                },
+                {
+                    id: 3,
+                    title: "Lumina Luxe Headless E-Ticaret",
+                    category: "Web",
+                    client: "Lumina Moda Grubu",
+                    description: "3D ürün önizleme ve yapay zeka beden öneri motoruna sahip, 12 farklı ülkede çoklu para birimiyle satış yapan ultra hızlı e-ticaret ekosistemi.",
+                    tags: ["React", "Shopify Plus", "Three.js", "Stripe", "Redis"],
+                    metric1: "+165% Satış",
+                    metric2: "5 Hafta",
+                    metric3: "5.0 / 5.0",
+                    gradient: "from-amber-500 via-orange-600 to-red-500",
+                    icon: "fa-bag-shopping"
+                },
+                {
+                    id: 4,
+                    title: "AuraOS Tasarım Sistemi & UI Kit",
+                    category: "Tasarım",
+                    client: "CloudScale Bilişim",
+                    description: "400'den fazla erişilebilir bileşen, koyu/açık tema token'ları ve interaktif prototiplerden oluşan kurumsal tasarım dili altyapısı.",
+                    tags: ["Figma", "Design Tokens", "Storybook", "WCAG 2.1"],
+                    metric1: "%60 Tasarruf",
+                    metric2: "4 Hafta",
+                    metric3: "4.9 / 5.0",
+                    gradient: "from-emerald-500 via-teal-600 to-cyan-600",
+                    icon: "fa-layer-group"
+                },
+                {
+                    id: 5,
+                    title: "MediSync Tele-Sağlık & Randevu Portalı",
+                    category: "Web",
+                    client: "BioHealth Hastaneleri",
+                    description: "Doktor ve hastaları şifreli video görüşmelerle buluşturan, e-reçete ve giyilebilir sağlık cihazı verilerini senkronize eden web platformu.",
+                    tags: ["TypeScript", "WebRTC", "React", "Docker", "HIPAA"],
+                    metric1: "120K+ Hasta",
+                    metric2: "7 Hafta",
+                    metric3: "4.9 / 5.0",
+                    gradient: "from-sky-500 via-indigo-500 to-purple-600",
+                    icon: "fa-heart-pulse"
+                },
+                {
+                    id: 6,
+                    title: "VisionGuard Akıllı Üretim Asistanı",
+                    category: "Yapay Zeka",
+                    client: "AeroSpace Endüstri",
+                    description: "Üretim hattındaki kameralardan gelen görüntüleri milisaniyeler içinde analiz ederek kalite kontrol hatalarını tespit eden görüntü işleme sistemi.",
+                    tags: ["PyTorch", "Computer Vision", "FastAPI", "React"],
+                    metric1: "%99.4 Doğruluk",
+                    metric2: "9 Hafta",
+                    metric3: "5.0 / 5.0",
+                    gradient: "from-fuchsia-600 via-purple-600 to-indigo-700",
+                    icon: "fa-eye"
+                }
+            ];
+
+            /* -------------------------------------------------------------------------- */
+            /* 2. TEMA YÖNETİMİ (DARK / LIGHT MODE)                                       */
+            /* -------------------------------------------------------------------------- */
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            // LocalStorage kontrolü
+            const savedTheme = localStorage.getItem('novatech-theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('novatech-theme', isDark ? 'dark' : 'light');
+                
+                if (isDark) {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    showToast('Koyu tema aktif edildi', 'info');
+                } else {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    showToast('Açık tema aktif edildi', 'info');
+                }
+            });
+
+            /* -------------------------------------------------------------------------- */
+            /* 3. MOBİL MENÜ & SCROLL İLERLEME ÇUBUĞU                                     */
+            /* -------------------------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const scrollProgress = document.getElementById('scroll-progress');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                scrollProgress.style.width = scrolled + '%';
+            });
+
+            /* -------------------------------------------------------------------------- */
+            /* 4. HERO BÖLÜMÜ İNTERAKTİF PARÇACIK (CANVAS) ANİMASYONU                     */
+            /* -------------------------------------------------------------------------- */
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null, radius: 130 };
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.5 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.8;
+                    this.speedY = (Math.random() - 0.5) * 0.8;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                    if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+
+                    // Fare etkileşimi
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = mouse.x - this.x;
+                        const dy = mouse.y - this.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            this.x -= dx * 0.02;
+                            this.y -= dy * 0.02;
+                        }
+                    }
+                }
+                draw() {
+                    const isDark = htmlEl.classList.contains('dark');
+                    ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.5)' : 'rgba(79, 70, 229, 0.35)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 15000));
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const isDark = htmlEl.classList.contains('dark');
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    for (let j = i; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 110) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = isDark 
+                                ? `rgba(129, 140, 248, ${0.15 - dist / 750})` 
+                                : `rgba(79, 70, 229, ${0.12 - dist / 900})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            initParticles();
+            animateParticles();
+
+            /* -------------------------------------------------------------------------- */
+            /* 5. İSTATİSTİK SAYAÇLARI & SCROLL REVEAL OBSERVER                           */
+            /* -------------------------------------------------------------------------- */
+            const counters = document.querySelectorAll('.counter');
+            let countersStarted = false;
+
+            function startCounters() {
+                if (countersStarted) return;
+                countersStarted = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000;
+                    const stepTime = Math.max(15, Math.floor(duration / target));
+                    let current = 0;
+                    const timer = setInterval(() => {
+                        current += Math.ceil(target / 60);
+                        if (current >= target) {
+                            counter.innerText = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.innerText = current;
+                        }
+                    }, stepTime);
+                });
+            }
+            startCounters();
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            /* -------------------------------------------------------------------------- */
+            /* 6. HİZMETLER SEKMELİ FİLTRELEME (TABS)                                     */
+            /* -------------------------------------------------------------------------- */
+            const serviceTabBtns = document.querySelectorAll('.service-tab-btn');
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            serviceTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    serviceTabBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-500/25');
+                        b.classList.add('glass-panel', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-500/25');
+                    btn.classList.remove('glass-panel', 'text-slate-700', 'dark:text-slate-300');
+
+                    const selectedTab = btn.getAttribute('data-tab');
+                    serviceCards.forEach(card => {
+                        if (selectedTab === 'all' || card.getAttribute('data-category') === selectedTab) {
+                            card.style.display = 'block';
+                            setTimeout(() => card.classList.add('active'), 50);
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            /* -------------------------------------------------------------------------- */
+            /* 7. PORTFOLYO RENDER, FİLTRELEME, ARAMA VE MODAL                            */
+            /* -------------------------------------------------------------------------- */
+            const portfolioGrid = document.getElementById('portfolio-grid');
+            const portfolioSearch = document.getElementById('portfolio-search');
+            const portfolioFilterBtns = document.querySelectorAll('.portfolio-filter-btn');
+            const noProjectsMsg = document.getElementById('no-projects-msg');
+
+            let activePortfolioCategory = 'all';
+            let searchQuery = '';
+            let currentModalProject = null;
+
+            function renderPortfolio() {
+                portfolioGrid.innerHTML = '';
+                const filtered = projectsData.filter(project => {
+                    const matchesCat = activePortfolioCategory === 'all' || project.category === activePortfolioCategory;
+                    const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                          project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                          project.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+                    return matchesCat && matchesSearch;
+                });
+
+                if (filtered.length === 0) {
+                    noProjectsMsg.classList.remove('hidden');
+                } else {
+                    noProjectsMsg.classList.add('hidden');
+                }
+
+                filtered.forEach(project => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer';
+                    card.innerHTML = `
+                        <div>
+                            <div class="h-48 bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex justify-between items-start z-10">
+                                    <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-md text-white text-xs font-semibold">${project.category}</span>
+                                    <button class="save-project-quick w-9 h-9 rounded-full bg-white/20 hover:bg-white text-white hover:text-indigo-600 backdrop-blur-md flex items-center justify-center transition-all" data-id="${project.id}" title="Listeye Kaydet">
+                                        <i class="fa-regular fa-bookmark text-xs"></i>
+                                    </button>
+                                </div>
+                                <i class="fa-solid ${project.icon} text-white/25 text-7xl absolute -right-3 -bottom-3 group-hover:scale-110 transition-transform duration-500"></i>
+                                <div class="text-white/90 text-xs font-medium z-10">${project.client}</div>
+                            </div>
+
+                            <div class="p-6">
+                                <h3 class="font-display text-xl font-bold mb-2 group-hover:text-indigo-500 transition-colors">${project.title}</h3>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">${project.description}</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${project.tags.slice(0, 3).map(tag => `<span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-500">${project.metric1}</span>
+                            <span class="text-xs font-semibold text-indigo-500 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                İncele <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    `;
+
+                    // Kart tıklaması -> Modal aç
+                    card.addEventListener('click', (e) => {
+                        if (e.target.closest('.save-project-quick')) {
+                            e.stopPropagation();
+                            addToSavedList({
+                                id: 'proj-' + project.id,
+                                title: project.title,
+                                subtitle: project.category + ' Projesi',
+                                price: 'Referans Proje'
+                            });
+                            return;
+                        }
+                        openProjectModal(project);
+                    });
+
+                    portfolioGrid.appendChild(card);
+                });
+            }
+
+            portfolioFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    portfolioFilterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md');
+                        b.classList.add('glass-panel', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('glass-panel', 'text-slate-700', 'dark:text-slate-300');
+                    activePortfolioCategory = btn.getAttribute('data-filter');
+                    renderPortfolio();
+                });
+            });
+
+            portfolioSearch.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderPortfolio();
+            });
+
+            renderPortfolio();
+
+            // Modal İşlemleri
+            const projectModal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            function openProjectModal(project) {
+                currentModalProject = project;
+                const banner = document.getElementById('modal-banner');
+                banner.className = `w-full h-52 rounded-2xl mb-6 flex items-center justify-center text-white text-6xl shadow-lg bg-gradient-to-br ${project.gradient}`;
+                banner.innerHTML = `<i class="fa-solid ${project.icon}"></i>`;
+
+                document.getElementById('modal-category').innerText = project.category;
+                document.getElementById('modal-client').innerText = 'Müşteri: ' + project.client;
+                document.getElementById('modal-title').innerText = project.title;
+                document.getElementById('modal-description').innerText = project.description;
+                document.getElementById('modal-metric-1').innerText = project.metric1;
+                document.getElementById('modal-metric-2').innerText = project.metric2;
+                document.getElementById('modal-metric-3').innerText = project.metric3;
+
+                document.getElementById('modal-tags').innerHTML = project.tags.map(t => 
+                    `<span class="px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-500 text-xs font-semibold">${t}</span>`
+                ).join('');
+
+                projectModal.classList.remove('hidden');
+                projectModal.classList.add('flex');
+            }
+
+            closeModalBtn.addEventListener('click', () => {
+                projectModal.classList.add('hidden');
+                projectModal.classList.remove('flex');
+            });
+
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) {
+                    projectModal.classList.add('hidden');
+                    projectModal.classList.remove('flex');
+                }
+            });
+
+            document.getElementById('modal-save-btn').addEventListener('click', () => {
+                if (currentModalProject) {
+                    addToSavedList({
+                        id: 'proj-' + currentModalProject.id,
+                        title: currentModalProject.title,
+                        subtitle: currentModalProject.category + ' Referansı',
+                        price: 'Portfolyo Örneği'
+                    });
+                }
+            });
+
+            document.getElementById('modal-request-btn').addEventListener('click', () => {
+                projectModal.classList.add('hidden');
+                projectModal.classList.remove('flex');
+                if (currentModalProject) {
+                    document.getElementById('form-message').value = `"${currentModalProject.title}" projenize benzer bir çözüm geliştirmek istiyoruz. Detayları görüşebilir miyiz?`;
+                    updateCharCounter();
+                }
+            });
+
+            /* -------------------------------------------------------------------------- */
+            /* 8. İNTERAKTİF FİYATLANDIRMA HESAPLAYICI                                     */
+            /* -------------------------------------------------------------------------- */
+            let calcState = {
+                basePrice: 25000,
+                baseDays: 14,
+                projectName: 'Kurumsal Web Sitesi',
+                pages: 8,
+                priceMultiplier: 1,
+                timeMultiplier: 1,
+                totalPrice: 46600,
+                totalDays: 23
+            };
+
+            const typeBtns = document.querySelectorAll('.calc-type-btn');
+            const pagesSlider = document.getElementById('calc-pages');
+            const pagesDisplay = document.getElementById('calc-pages-display');
+            const addonCheckboxes = document.querySelectorAll('.calc-addon');
+            const speedBtns = document.querySelectorAll('.calc-speed-btn');
+
+            function recalculateQuote() {
+                const perPageCost = 1200;
+                const pagesCost = calcState.pages * perPageCost;
+                const pagesDays = Math.ceil(calcState.pages * 0.5);
+
+                let addonsCost = 0;
+                let addonsDays = 0;
+                addonCheckboxes.forEach(cb => {
+                    if (cb.checked) {
+                        addonsCost += Number(cb.getAttribute('data-price'));
+                        addonsDays += Number(cb.getAttribute('data-days'));
+                    }
+                });
+
+                const subtotal = calcState.basePrice + pagesCost + addonsCost;
+                const finalPrice = Math.round(subtotal * calcState.priceMultiplier);
+                const expressDiff = finalPrice - subtotal;
+                const finalDays = Math.max(5, Math.round((calcState.baseDays + pagesDays + addonsDays) * calcState.timeMultiplier));
+
+                calcState.totalPrice = finalPrice;
+                calcState.totalDays = finalDays;
+
+                // UI Güncelle
+                document.getElementById('summary-project-name').innerText = calcState.projectName;
+                document.getElementById('summary-base-price').innerText = '₺' + calcState.basePrice.toLocaleString('tr-TR');
+                document.getElementById('summary-page-count').innerText = calcState.pages;
+                document.getElementById('summary-pages-price').innerText = '₺' + pagesCost.toLocaleString('tr-TR');
+                document.getElementById('summary-addons-price').innerText = '₺' + addonsCost.toLocaleString('tr-TR');
+
+                const expressRow = document.getElementById('summary-express-row');
+                if (expressDiff > 0) {
+                    expressRow.classList.remove('hidden');
+                    expressRow.classList.add('flex');
+                    document.getElementById('summary-express-price').innerText = '+₺' + expressDiff.toLocaleString('tr-TR');
+                } else {
+                    expressRow.classList.add('hidden');
+                    expressRow.classList.remove('flex');
+                }
+
+                document.getElementById('summary-total-price').innerText = '₺' + finalPrice.toLocaleString('tr-TR');
+                document.getElementById('summary-total-days').innerText = finalDays + ' İş Günü';
+            }
+
+            typeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    typeBtns.forEach(b => {
+                        b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/10');
+                        b.classList.add('border-transparent', 'glass-card');
+                    });
+                    btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/10');
+                    btn.classList.remove('border-transparent', 'glass-card');
+
+                    calcState.basePrice = Number(btn.getAttribute('data-base'));
+                    calcState.baseDays = Number(btn.getAttribute('data-days'));
+                    calcState.projectName = btn.getAttribute('data-name');
+                    recalculateQuote();
+                });
+            });
+
+            pagesSlider.addEventListener('input', (e) => {
+                calcState.pages = Number(e.target.value);
+                pagesDisplay.innerText = calcState.pages + ' Sayfa';
+                recalculateQuote();
+            });
+
+            addonCheckboxes.forEach(cb => {
+                cb.addEventListener('change', recalculateQuote);
+            });
+
+            speedBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    speedBtns.forEach(b => {
+                        b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/10');
+                        b.classList.add('border-transparent', 'glass-card');
+                    });
+                    btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/10');
+                    btn.classList.remove('border-transparent', 'glass-card');
+
+                    calcState.priceMultiplier = Number(btn.getAttribute('data-multiplier'));
+                    calcState.timeMultiplier = Number(btn.getAttribute('data-timemult'));
+                    recalculateQuote();
+                });
+            });
+
+            // Teklifi İletişim Formuna Aktar
+            document.getElementById('apply-quote-btn').addEventListener('click', () => {
+                const serviceSelect = document.getElementById('form-service');
+                const budgetInput = document.getElementById('form-budget');
+                const msgInput = document.getElementById('form-message');
+
+                serviceSelect.value = calcState.projectName;
+                budgetInput.value = '₺' + calcState.totalPrice.toLocaleString('tr-TR') + ' + KDV';
+
+                const selectedAddons = Array.from(addonCheckboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => cb.getAttribute('data-label'));
+
+                msgInput.value = `Merhaba, fiyat hesaplayıcı üzerinden oluşturduğum ${calcState.projectName} (${calcState.pages} sayfa, tahmini ${calcState.totalDays} iş günü) teklifi için görüşmek istiyorum. Seçili ek modüller: ${selectedAddons.length ? selectedAddons.join(', ') : 'Yok'}.`;
+                updateCharCounter();
+
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                showToast('Hesaplanan teklif iletişim formuna aktarıldı!', 'success');
+            });
+
+            // Teklifi Kaydet
+            document.getElementById('save-quote-btn').addEventListener('click', () => {
+                addToSavedList({
+                    id: 'quote-' + Date.now(),
+                    title: calcState.projectName + ` (${calcState.pages} Sayfa)`,
+                    subtitle: `Tahmini Süre: ${calcState.totalDays} İş Günü`,
+                    price: '₺' + calcState.totalPrice.toLocaleString('tr-TR')
+                });
+            });
+
+            recalculateQuote();
+
+            /* -------------------------------------------------------------------------- */
+            /* 9. KAYDEDİLENLER / TEKLİF ÇEKMECESİ YÖNETİMİ                               */
+            /* -------------------------------------------------------------------------- */
+            let savedItems = JSON.parse(localStorage.getItem('novatech-saved')) || [];
+            const savedDrawer = document.getElementById('saved-drawer');
+            const savedCountBadge = document.getElementById('saved-count-badge');
+            const savedItemsList = document.getElementById('saved-items-list');
+
+            function updateSavedUI() {
+                savedCountBadge.innerText = savedItems.length;
+                localStorage.setItem('novatech-saved', JSON.stringify(savedItems));
+
+                if (savedItems.length === 0) {
+                    savedItemsList.innerHTML = `
+                        <div class="text-center py-12 text-slate-400">
+                            <i class="fa-regular fa-bookmark text-4xl mb-3 opacity-50"></i>
+                            <p class="text-sm">Listenizde henüz kayıtlı proje veya teklif yok.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                savedItemsList.innerHTML = savedItems.map((item, idx) => `
+                    <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm">${item.title}</h4>
+                            <p class="text-xs text-slate-500">${item.subtitle}</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-indigo-500">${item.price}</span>
+                        </div>
+                        <button class="remove-saved-item w-8 h-8 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-colors" data-index="${idx}">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.remove-saved-item').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const index = Number(btn.getAttribute('data-index'));
+                        savedItems.splice(index, 1);
+                        updateSavedUI();
+                        showToast('Öğe listeden çıkarıldı', 'info');
+                    });
+                });
+            }
+
+            function addToSavedList(item) {
+                const exists = savedItems.some(i => i.title === item.title);
+                if (exists) {
+                    showToast('Bu öğe zaten listenizde mevcut!', 'info');
+                    return;
+                }
+                savedItems.push(item);
+                updateSavedUI();
+                showToast('Kaydedilenler listesine eklendi!', 'success');
+            }
+
+            document.getElementById('saved-drawer-btn').addEventListener('click', () => {
+                savedDrawer.classList.remove('hidden');
+                savedDrawer.classList.add('flex');
+            });
+
+            document.getElementById('close-drawer-btn').addEventListener('click', () => {
+                savedDrawer.classList.add('hidden');
+                savedDrawer.classList.remove('flex');
+            });
+
+            savedDrawer.addEventListener('click', (e) => {
+                if (e.target === savedDrawer) {
+                    savedDrawer.classList.add('hidden');
+                    savedDrawer.classList.remove('flex');
+                }
+            });
+
+            document.getElementById('clear-saved-btn').addEventListener('click', () => {
+                savedItems = [];
+                updateSavedUI();
+                showToast('Liste temizlendi', 'info');
+            });
+
+            document.getElementById('drawer-checkout-btn').addEventListener('click', () => {
+                savedDrawer.classList.add('hidden');
+                savedDrawer.classList.remove('flex');
+                if (savedItems.length > 0) {
+                    const summaryText = savedItems.map(i => `${i.title} (${i.price})`).join(', ');
+                    document.getElementById('form-message').value = `Kaydettiğim şu kalemler hakkında detaylı teklif almak istiyorum: ${summaryText}`;
+                    updateCharCounter();
+                }
+            });
+
+            updateSavedUI();
+
+            /* -------------------------------------------------------------------------- */
+            /* 10. MÜŞTERİ YORUMLARI CAROUSEL SLIDER                                      */
+            /* -------------------------------------------------------------------------- */
+            const track = document.getElementById('testimonial-track');
+            const prevTestimonialBtn = document.getElementById('prev-testimonial');
+            const nextTestimonialBtn = document.getElementById('next-testimonial');
+            let slideIndex = 0;
+
+            function getVisibleSlides() {
+                if (window.innerWidth >= 1024) return 3;
+                if (window.innerWidth >= 768) return 2;
+                return 1;
+            }
+
+            function updateSlider() {
+                const totalSlides = track.children.length;
+                const visible = getVisibleSlides();
+                const maxIndex = Math.max(0, totalSlides - visible);
+                if (slideIndex > maxIndex) slideIndex = 0;
+                if (slideIndex < 0) slideIndex = maxIndex;
+
+                const percentage = (100 / visible) * slideIndex;
+                track.style.transform = `translateX(-${percentage}%)`;
+            }
+
+            nextTestimonialBtn.addEventListener('click', () => {
+                slideIndex++;
+                updateSlider();
+            });
+
+            prevTestimonialBtn.addEventListener('click', () => {
+                slideIndex--;
+                updateSlider();
+            });
+
+            window.addEventListener('resize', updateSlider);
+
+            /* -------------------------------------------------------------------------- */
+            /* 11. SSS (ACCORDION) MEKANİZMASI                                            */
+            /* -------------------------------------------------------------------------- */
+            const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+            faqTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const content = trigger.nextElementSibling;
+                    const icon = trigger.querySelector('i');
+                    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                    // Diğer açık olanları kapat
+                    document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+                    document.querySelectorAll('.faq-trigger i').forEach(i => i.classList.remove('rotate-45'));
+
+                    if (!isOpen) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-45');
+                    }
+                });
+            });
+
+            /* -------------------------------------------------------------------------- */
+            /* 12. İLETİŞİM FORMU DOĞRULAMA (VALIDATION) & KARAKTER SAYACI                */
+            /* -------------------------------------------------------------------------- */
+            const contactForm = document.getElementById('contact-form');
+            const formName = document.getElementById('form-name');
+            const formEmail = document.getElementById('form-email');
+            const formMessage = document.getElementById('form-message');
+            const charCounter = document.getElementById('char-counter');
+
+            function updateCharCounter() {
+                const len = formMessage.value.length;
+                charCounter.innerText = `${len} / 500`;
+                if (len > 450) {
+                    charCounter.classList.add('text-amber-500');
+                } else {
+                    charCounter.classList.remove('text-amber-500');
+                }
+            }
+
+            formMessage.addEventListener('input', updateCharCounter);
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // İsim kontrolü
+                const nameError = formName.nextElementSibling;
+                if (formName.value.trim().length < 3) {
+                    nameError.classList.remove('hidden');
+                    formName.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                    formName.classList.remove('border-rose-500');
+                }
+
+                // E-posta kontrolü
+                const emailError = formEmail.nextElementSibling;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formEmail.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    formEmail.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                    formEmail.classList.remove('border-rose-500');
+                }
+
+                // Mesaj kontrolü
+                const msgError = formMessage.nextElementSibling;
+                if (formMessage.value.trim().length < 15) {
+                    msgError.classList.remove('hidden');
+                    formMessage.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    msgError.classList.add('hidden');
+                    formMessage.classList.remove('border-rose-500');
+                }
+
+                if (isValid) {
+                    const submitBtn = document.getElementById('submit-btn');
+                    const originalHTML = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<div class="w-5 h-5 loader-ring"></div><span>Gönderiliyor...</span>`;
+
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalHTML;
+                        contactForm.reset();
+                        updateCharCounter();
+                        showToast('Talebiniz başarıyla alındı! Ekibimiz 24 saat içinde dönüş yapacaktır.', 'success');
+                    }, 1200);
+                } else {
+                    showToast('Lütfen formdaki eksik veya hatalı alanları kontrol edin.', 'error');
+                }
+            });
+
+            // Bülten Formu
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                showToast('Teknoloji bültenimize başarıyla abone oldunuz!', 'success');
+            });
+
+            /* -------------------------------------------------------------------------- */
+            /* 13. TOAST BİLDİRİM SİSTEMİ                                                 */
+            /* -------------------------------------------------------------------------- */
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                
+                let iconClass = 'fa-circle-info text-indigo-400';
+                let borderClass = 'border-indigo-500/40';
+                if (type === 'success') {
+                    iconClass = 'fa-circle-check text-emerald-400';
+                    borderClass = 'border-emerald-500/40';
+                } else if (type === 'error') {
+                    iconClass = 'fa-circle-exclamation text-rose-400';
+                    borderClass = 'border-rose-500/40';
+                }
+
+                toast.className = `pointer-events-auto glass-panel bg-slate-900/90 text-white px-5 py-3.5 rounded-2xl shadow-2xl border ${borderClass} flex items-center gap-3 text-xs sm:text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 max-w-sm`;
+                toast.innerHTML = `
+                    <i class="fa-solid ${iconClass} text-lg"></i>
+                    <span>${message}</span>
+                `;
+
+                container.appendChild(toast);
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-4', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3500);
+            }
+        });
     </script>
 </body>
 </html>
