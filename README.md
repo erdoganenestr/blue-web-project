@@ -1,39 +1,23 @@
-🚀 NovaTech Studio
+NovaTech Studio
 
-A modern, single-file, and interactive digital agency & technology studio website template.
+A clean, single-page website for a digital agency and tech studio. Everything is packed into main.html with zero build steps required.
 
-✨ Features
+Features
 
-Dark / Light Mode: Seamless theme switching that saves user preference in localStorage.
+Dark/light mode toggle (saved in localStorage)
 
-Interactive Background: HTML5 Canvas particle animation that reacts to mouse movements.
+Interactive canvas background & scroll animations
 
-Dynamic Portfolio: Category filtering, live search bar, and a project details modal.
+Filterable portfolio with project modals and a saved list drawer
 
-Live Price Calculator: Instant budget and delivery time estimator based on project type, page count, and add-on modules.
+Live project cost & timeline calculator
 
-Saved Projects & Quotes Drawer: Side drawer to bookmark favorite projects and calculated quotes.
+Working contact form with basic validation
 
-Fully Responsive: 100% compatible with mobile, tablet, and desktop devices.
+Usage
 
-🛠️ Technologies Used
+Just download main.html and open it in any browser. Uses Tailwind CSS and Font Awesome via CDN.
 
-HTML5
+License
 
-Tailwind CSS (via CDN)
-
-Vanilla JavaScript (ES6+)
-
-Font Awesome (Icons) & Google Fonts (Inter, Space Grotesk)
-
-🚀 Installation & Usage
-
-No build tools or server setup required:
-
-Download the project files to your computer.
-
-Double-click index.html to open it in any modern web browser.
-
-📄 License
-
-This project is free to use for educational, personal, and commercial purposes.
+MIT
